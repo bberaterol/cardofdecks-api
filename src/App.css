@@ -1,0 +1,752 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  color: white;
+
+  font-family: "Poppins", sans-serif;
+}
+
+.home-title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.home-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(4px);
+  transform-style: preserve-3d;
+  perspective: 800px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.game-card:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+.game-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  transition: transform 0.35s ease;
+}
+
+.game-card:hover .game-icon {
+  transform: scale(1.15) rotate(6deg);
+}
+
+.game-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.game-card p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+
+/* -------------- DRAW CARD -------------------*/
+
+.draw-card-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%)
+}
+
+.draw-card-container h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.draw-card-container p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.draw-button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  margin-bottom: 30px;
+}
+
+.draw-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.draw-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.card-display img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.card-display img:hover {
+  transform: scale(1.05) rotate(1deg);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*------------------ CARD GUESS ----------------*/
+.guess-card-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+
+}
+
+.guess-card-container h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.guess-card-container p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+
+.guess-inputs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.guess-inputs input {
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: none;
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.guess-inputs input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.guess-inputs input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+
+.guess-button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  margin-bottom: 30px;
+}
+
+.guess-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.guess-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.card-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card-display img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transform: translateY(-50px) scale(0.8);
+  opacity: 0;
+  animation: dropCard 0.5s forwards;
+  transition: transform 0.3s ease;
+}
+
+.card-display img:hover {
+  transform: scale(1.05) rotate(1deg);
+}
+
+
+.result {
+  font-size: 1.1rem;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+
+@keyframes dropCard {
+  from {
+    transform: translateY(-50px) scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+
+/*------------------- BLACKJACK -------------*/
+
+.blackjack-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h1 {
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 30px;
+}
+
+.hand-section {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  width: 90%;
+  max-width: 600px;
+  backdrop-filter: blur(5px);
+}
+
+.card-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.playing-card {
+  width: 90px;
+  height: 130px;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.playing-card:hover {
+  transform: translateY(-5px);
+}
+
+.start-button,
+.hit-btn,
+.stand-btn,
+.restart-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+  backdrop-filter: blur(3px);
+}
+
+.start-button:hover,
+.hit-btn:hover,
+.stand-btn:hover,
+.restart-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.result-text {
+  font-size: 1.4rem;
+  margin-top: 20px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+/*---------MEMORY -----------*/
+
+.memory-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+  color: white;
+  text-align: center;
+  padding: 40px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  justify-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.memory-card {
+  width: 100px;
+  height: 140px;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.memory-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.memory-card.flipped img {
+  transform: rotateY(180deg);
+}
+
+.win-text {
+  margin-top: 20px;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+
+/*.tarot-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tarot-subtitle {
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.tarot-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 12px 25px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+}
+
+.tarot-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.tarot-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.tarot-card {
+  width: 140px;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.tarot-inner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.tarot-card.flipped .tarot-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-front,
+.tarot-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarot-front p {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.tarot-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarot-back {
+  background: rgba(255,255,255,0.15);
+  transform: rotateY(180deg);
+}
+
+.tarot-meaning {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+*/
+
+.tarot-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tarot-subtitle {
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.tarot-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 12px 25px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+  margin-top: 20px;
+}
+
+.tarot-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.tarot-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.tarot-card {
+  width: 140px;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.tarot-card:hover {
+  transform: scale(1.05);
+}
+
+.tarot-inner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.tarot-card.flipped .tarot-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-front,
+.tarot-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarot-front span {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.tarot-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarot-back {
+  transform: rotateY(180deg);
+}
+
+.tarot-meaning {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  transition: opacity 0.5s ease;
+}
+
+/*-------------- CARD RPG --------------*/
+
+.rpg-container {
+
+  text-align: center;
+  background: linear-gradient(180deg, #006633 0%, #009966 100%);
+  color: white;
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.hp-bars {
+  display: flex;
+  justify-content: space-around;
+  margin: 1.5rem 0;
+  gap: 2rem;
+}
+
+.hp-box {
+  width: 40%;
+  text-align: center;
+}
+
+.hp-label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.hp-bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.hp-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.card-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-slot img {
+  width: 120px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.card-slot img:hover {
+  transform: scale(1.08);
+}
+
+.message {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  min-height: 40px;
+}
+
+.btn {
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(0px, 0px);
+  }
+
+  25% {
+    transform: translate(5px, 0px);
+  }
+
+  50% {
+    transform: translate(-5px, 0px);
+  }
+
+  75% {
+    transform: translate(5px, 0px);
+  }
+
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.red {
+  animation: flashRed 0.6s ease;
+}
+
+@keyframes flashRed {
+  0% {
+    box-shadow: 0 0 20px 5px rgba(255, 0, 0, 0.7);
+  }
+
+  100% {
+    box-shadow: none;
+  }
+}
